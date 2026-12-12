@@ -14,6 +14,8 @@ function redirectResponse(target: string): Response {
       Location: target,
       'Cache-Control': REDIRECT_CACHE_CONTROL,
       'X-Robots-Tag': 'noindex, nofollow',
+      'X-Content-Type-Options': 'nosniff',
+      'Referrer-Policy': 'no-referrer',
     },
   });
 }
@@ -49,6 +51,10 @@ function qrResponse(shortUrl: string, isHead: boolean): Response {
       'Content-Type': 'image/svg+xml; charset=utf-8',
       'Cache-Control': QR_CACHE_CONTROL,
       'X-Robots-Tag': 'noindex, nofollow',
+      'X-Content-Type-Options': 'nosniff',
+      'X-Frame-Options': 'DENY',
+      'Referrer-Policy': 'no-referrer',
+      'Content-Security-Policy': "default-src 'none'; style-src 'none'; script-src 'none'; frame-ancestors 'none'",
     },
   });
 }
@@ -59,6 +65,7 @@ function notFoundResponse(isHead: boolean): Response {
     headers: {
       'Content-Type': 'text/plain; charset=utf-8',
       'X-Robots-Tag': 'noindex, nofollow',
+      'X-Content-Type-Options': 'nosniff',
     },
   });
 }
