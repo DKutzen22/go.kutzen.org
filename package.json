@@ -1,0 +1,22 @@
+{
+  "name": "go-kutzen-org",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "typecheck": "tsc --noEmit",
+    "validate": "node scripts/validate-links.mjs",
+    "qr": "node scripts/generate-qr.mjs",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250401.0",
+    "@types/qrcode": "^1.5.6",
+    "typescript": "^5.8.2",
+    "wrangler": "^4.0.0"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  }
+}
